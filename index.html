@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Labbe Luca — Étudiant en Réseaux & Télécommunication, spécialisation Cybersécurité.">
+    <title>Labbe Luca — Portfolio</title>
+    <link rel="icon" type="image/png" href="asset/pngegg.png">
+    <link rel="stylesheet" href="style/reset.css">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/responsive.css">
+</head>
+<body>
+
+    <!-- Fond dynamique animé au scroll -->
+    <div class="dynamic-background" aria-hidden="true"></div>
+
+    <!-- Curseur custom -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#hero" class="nav__logo">
+            <img src="asset/pngegg.png" alt="Logo Labbe Luca">
+        </a>
+
+        <input class="nav__input" type="checkbox" id="burger-toggle" aria-hidden="true">
+        <label class="nav__button" for="burger-toggle" aria-label="Ouvrir le menu" role="button">
+            <span></span><span></span><span></span>
+        </label>
+
+        <ul class="nav__menu" role="menu">
+            <li class="nav__elt" role="none"><a role="menuitem" href="#about">À PROPOS</a></li>
+            <li class="nav__elt" role="none"><a role="menuitem" href="#competences">COMPÉTENCES</a></li>
+            <li class="nav__elt" role="none"><a role="menuitem" href="#niveaux">NIVEAUX</a></li>
+            <li class="nav__elt" role="none"><a role="menuitem" href="#experience">EXPÉRIENCE</a></li>
+            <li class="nav__elt" role="none"><a role="menuitem" href="#parcours">PARCOURS</a></li>
+            <li class="nav__elt" role="none"><a role="menuitem" href="#projets">PROJETS</a></li>
+            <li class="nav__elt" role="none"><a role="menuitem" href="#contact">CONTACT</a></li>
+        </ul>
+
+        <div class="nav__overlay" aria-hidden="true"></div>
+    </nav>
+
+    <main>
+
+        <!-- ====== HERO ====== -->
+        <header id="hero" class="hero">
+            <div class="hero__content reveal">
+                <p class="hero__greeting">Bonjour, je suis</p>
+                <h1 class="hero__name">LABBE <span>Luca</span></h1>
+                <h2 class="hero__title">Réseaux & Télécommunication<br>en Cybersécurité</h2>
+                <p class="hero__pitch">Etudiant BUT R&amp;T parcours Cybersécurité, je recherche un contrat d'apprentissage pour contribuer a la sécurisation des infrastructures réseau et systèmes.</p>
+                <p class="hero__status"><strong>Recherche alternance 2026-2027</strong></p>
+                <ul class="hero__meta" aria-label="Informations rapides">
+                    <li><strong>Rythme</strong> ?</li>
+                    <li><strong>Zone</strong> La Rochelle + mobilité</li>
+                    <li><strong>Disponibilité</strong> 01/09/2026</li>
+                </ul>
+                <div class="hero__cta">
+                    <a href="#experience" class="btn btn--primary">Voir mes projets</a>
+                    <a href="asset/CV_labbe.lucaFR-3.pdf" class="btn btn--outline" download>Télécharger mon CV</a>
+                    <a href="#contact" class="btn btn--outline">Me contacter</a>
+                </div>
+            </div>
+            <div class="hero__scroll-hint" aria-hidden="true">
+                <span>Scroll</span>
+                <div class="hero__scroll-line"></div>
+            </div>
+        </header>
+
+        <!-- ====== À PROPOS ====== -->
+        <section id="about" class="section-about">
+            <div class="section__inner">
+                <h2 class="section__title reveal">À propos</h2>
+                <hr class="divider reveal">
+                <div class="about__grid">
+                    <div class="about__photo reveal">
+                        <div class="about__photo-wrapper">
+                            <img src="asset/photovisualisation.jpeg" alt="Photo de Labbe Luca">
+                        </div>
+                    </div>
+                    <div class="about__text reveal">
+                        <h3>LABBE Luca</h3>
+                        <p>Né le 30/06/2006, passionné par l'informatique et le sport, je suis quelqu'un de très motivé et à la recherche de nouvelles expériences.</p>
+                        <p>Actuellement étudiant en Réseaux & Télécommunication option Cybersécurité, je suis à la recherche d'un contrat d'apprentissage. Mon objectif : devenir un professionnel compétent, capable de protéger les infrastructures informatiques contre les menaces croissantes.</p>
+                        <div class="about__info-grid">
+                            <div class="about__info-item">
+                                <span class="about__info-label">Âge</span>
+                                <span class="about__info-value">19 ans</span>
+                            </div>
+                            <div class="about__info-item">
+                                <span class="about__info-label">Formation</span>
+                                <span class="about__info-value">BUT R&T Cyber</span>
+                            </div>
+                            <div class="about__info-item">
+                                <span class="about__info-label">Localisation</span>
+                                <span class="about__info-value">La Rochelle/Bordeaux</span>
+                            </div>
+                            <div class="about__info-item">
+                                <span class="about__info-label">Statut</span>
+                                <span class="about__info-value">En recherche</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== COMPÉTENCES — STICKY SECTION ====== -->
+        <section id="competences" class="main-section">
+            <div class="sticky-column">
+                <div class="sticky-wrapper">
+                    <h2 class="sticky-title">Mes Compétences</h2>
+                </div>
+            </div>
+            <div class="content-column">
+                <article class="content-block">
+                    <h3>Administration Réseau</h3>
+                    <p>Configuration et administration de switchs, routeurs, VLANs, protocoles de routage (OSPF, EIGRP, BGP). Maîtrise de l'architecture LAN/WAN et des bonnes pratiques réseau.</p>
+                </article>
+                <article class="content-block">
+                    <h3>Cybersécurité</h3>
+                    <p>Analyse de vulnérabilités, tests d'intrusion, hardening de systèmes. Connaissance des référentiels de sécurité (ANSSI, OWASP) et mise en place de politiques de sécurité.</p>
+                </article>
+                <article class="content-block">
+                    <h3>Développement Web</h3>
+                    <p>Création de sites et d'interfaces avec HTML, CSS, JavaScript. Sensibilité au design, à l'accessibilité et aux performances front-end.</p>
+                </article>
+                <article class="content-block">
+                    <h3>Systèmes & Virtualisation</h3>
+                    <p>Administration Linux et Windows Server. Virtualisation avec VMware et Docker. Scripting Bash et PowerShell pour automatiser les tâches récurrentes.</p>
+                </article>
+                <article class="content-block">
+                    <h3>Supervision & Monitoring</h3>
+                    <p>Mise en place d'outils de supervision réseau (Zabbix, Nagios, Wireshark). Analyse de flux, détection d'anomalies et reporting de performance.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ====== NIVEAUX DE COMPETENCES ====== -->
+        <section id="niveaux" class="section-levels">
+            <div class="section__inner">
+                <h2 class="section__title reveal">Niveaux de compétences</h2>
+                <hr class="divider reveal">
+                <div class="levels-grid">
+                    <article class="level-card reveal">
+                        <h3>Réseau & Infrastructures</h3>
+                        <span class="level-card__badge level-card__badge--advanced">Avancé</span>
+                        <ul>
+                            <li>VLAN, routage inter-VLAN, ACL</li>
+                            <li>OSPF, EIGRP, bases BGP</li>
+                            <li>Architecture LAN/WAN multi-sites</li>
+                        </ul>
+                    </article>
+
+                    <article class="level-card reveal">
+                        <h3>Cybersécurité</h3>
+                        <span class="level-card__badge level-card__badge--intermediate">Intermédiaire +</span>
+                        <ul>
+                            <li>Hardening système et réseau</li>
+                            <li>Pentest: reconnaissance et exploitation</li>
+                            <li>Référentiels ANSSI et OWASP</li>
+                        </ul>
+                    </article>
+
+                    <article class="level-card reveal">
+                        <h3>Administration Systèmes</h3>
+                        <span class="level-card__badge level-card__badge--advanced">Avancé</span>
+                        <ul>
+                            <li>Linux, Windows Server</li>
+                            <li>Virtualisation VMware et Docker</li>
+                            <li>Scripts Bash et PowerShell</li>
+                        </ul>
+                    </article>
+
+                    <article class="level-card reveal">
+                        <h3>Développement & Données</h3>
+                        <span class="level-card__badge level-card__badge--intermediate">Intermédiaire</span>
+                        <ul>
+                            <li>HTML, CSS, JavaScript</li>
+                            <li>Python et SQL</li>
+                            <li>Création d'interfaces web</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== EXPÉRIENCE ====== -->
+        <section id="experience" class="section-experience">
+            <div class="section__inner">
+                <h2 class="section__title reveal">Expérience</h2>
+                <hr class="divider reveal">
+
+                <!-- ── Projets de cours ── -->
+                <h3 class="subsection__title reveal">Projets de cours</h3>
+
+                <div class="sae-grid">
+
+                    <article class="sae-card reveal" data-sae="sae101">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE1.01.jpg" alt="SAE 1.01">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 1</span>
+                            <h4>SAE 1.01 — Hygiène Numérique & Cybersécurité</h4>
+                            <p>Sensibilisation à la cybersécurité par la création de supports pédagogiques et l'analyse des bonnes pratiques de sécurité numérique.</p>
+                            <span class="sae-card__cta">Voir le détail &#8594;</span>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae102">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE1.02.jpg" alt="SAE 1.02">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 1</span>
+                            <h4>SAE 1.02 — Réseau Local Sécurisé</h4>
+                            <p>Conception et simulation d'un réseau local sécurisé avec segmentation VLAN, routage et politique de sécurité sur Cisco Packet Tracer.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae103">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE1.03.jpg" alt="SAE 1.03">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 1</span>
+                            <h4>SAE 1.03 — Mesures Physiques & Câbles Coaxiaux</h4>
+                            <p>Réalisation de mesures physiques sur câbles coaxiaux et analyse des caractéristiques de transmission pour valider les performances réseau.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae104">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE1.04.jpg" alt="SAE 1.04">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 1</span>
+                            <h4>SAE 1.04 — Déploiement Réseau & Portfolio Web</h4>
+                            <p>Déploiement d'un réseau dans le cadre du Printemps de Bourges et création d'un portfolio web personnel en HTML/CSS/JS.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae105">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE1.05.jpg" alt="SAE 1.05">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 1</span>
+                            <h4>SAE 1.05 — Navigateur Interactif en Python</h4>
+                            <p>Développement d'un navigateur interactif en Python permettant la navigation et la visualisation de données structurées.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae201">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE2.01.jpg" alt="SAE 2.01">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 2</span>
+                            <h4>SAE 2.01 — Certification CCNA 1</h4>
+                            <p>Préparation et obtention de la certification CCNA 1, couvrant les fondamentaux des réseaux Cisco et les protocoles de communication.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae202">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE2.02.jpg" alt="SAE 2.02">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 2</span>
+                            <h4>SAE 2.02 — Analyse Spectrale & Électronique</h4>
+                            <p>Analyse spectrale de signaux et étude de circuits électroniques appliqués aux télécommunications.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae203">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE2.03.jpg" alt="SAE 2.03">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 2</span>
+                            <h4>SAE 2.03 — Base de Données (Les Échecs)</h4>
+                            <p>Modélisation et implémentation d'une base de données relationnelle sur le thème des échecs avec requêtes SQL avancées.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae204">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE2.04.jpg" alt="SAE 2.04">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 2</span>
+                            <h4>SAE 2.04 — Architecture Réseau Avancée</h4>
+                            <p>Conception d'une architecture réseau avancée pour la gestion de clubs de basket avec segmentation, routage et services réseau.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae301">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE3.01.jpg" alt="SAE 3.01">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 3</span>
+                            <h4>SAE 3.01 — Récepteur GNSS RTK/NRTK</h4>
+                            <p>Mise en œuvre d'un récepteur GNSS avec correction RTK/NRTK pour le positionnement de précision centimétrique.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae302">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE3.02.jpg" alt="SAE 3.02">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 3</span>
+                            <h4>SAE 3.02 — Applications IoT Communiquantes</h4>
+                            <p>Développement d'applications IoT communiquantes avec capteurs, protocoles MQTT/CoAP et interfaces de monitoring temps réel.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae303">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE3.03.jpg" alt="SAE 3.03">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 3</span>
+                            <h4>SAE 3.03 — Réseau Sécurisé Multi-sites</h4>
+                            <p>Conception et déploiement d'un réseau informatique sécurisé multi-sites avec VPN, pare-feu et politique de sécurité globale.</p>
+                        </div>
+                    </article>
+
+                    <article class="sae-card reveal" data-sae="sae304">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE3.04.jpg" alt="SAE 3.04">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 3</span>
+                            <h4>SAE 3.04 — Tests de Pénétration (Gavel)</h4>
+                            <p>Réalisation de tests de pénétration sur la plateforme Gavel : reconnaissance, exploitation de vulnérabilités et rédaction de rapports de sécurité.</p>
+                        </div>
+                    </article>
+                    <article class="sae-card reveal" data-sae="CCNA2">
+                        <div class="sae-card__image">
+                            <img src="asset/SAE2.01.jpg" alt="CCNA 2">
+                        </div>
+                        <div class="sae-card__body">
+                            <span class="sae-card__tag">Semestre 3</span>
+                            <h4>CCNA 2 — Certification Cisco</h4>
+                            <p>Préparation et obtention de la certification Cisco CCNA 2 (Switching, Routing and Wireless Essentials).</p>
+                        </div>
+                </div>
+
+                <!-- ── Autres expériences ── -->
+                <h3 class="subsection__title reveal" style="margin-top: 4rem;">Autres expériences</h3>
+
+                <div class="exp-grid">
+
+                    <article class="exp-card reveal">
+                        <div class="exp-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+                        </div>
+                        <div class="exp-card__body">
+                            <h4>Développement Web & Création de Contenu</h4>
+                            <p>Apprentissage autodidacte du développement web (HTML, CSS, JavaScript). Création de projets personnels et exploration des technologies front-end modernes.</p>
+                            <div class="exp-card__tags">
+                                <span>HTML/CSS</span><span>JavaScript</span><span>Autodidacte</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="exp-card reveal">
+                        <div class="exp-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </div>
+                        <div class="exp-card__body">
+                            <h4>Concours d'Éloquence</h4>
+                            <img src="asset/eloquence.jpg" alt="Concours d eloquence" class="exp-card__eloquence-image">
+                            <p>Participation à un concours de l'université.</p>
+                            <p class="sujetelo">sujet : Sommes-nous qu’une caricature de nous-mêmes ? </p>
+                            <div class="exp-card__tags">
+                                <span>Communication</span><span>Prise de parole</span><span>Argumentation</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="exp-card reveal">
+                        <div class="exp-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <div class="exp-card__body">
+                            <h4>Stage — DIA Madrid</h4>
+                            <p>A venir</p>
+                            <div class="exp-card__tags">
+                                <span>Réseaux</span><span>Automatisation</span><span>Entreprise</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="exp-card reveal">
+                        <div class="exp-card__icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="exp-card__body">
+                            <h4>Restauration Saisonnière</h4>
+                            <p>Expérience en restauration saisonnière. Développement de la rigueur, de la rapidité d'exécution et de la gestion du stress en environnement intense.</p>
+                            <div class="exp-card__tags">
+                                <span>Rigueur</span><span>Gestion du stress</span><span>Polyvalence</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ====== PARCOURS ====== -->
+        <section id="parcours" class="section-parcours">
+            <div class="section__inner">
+                <h2 class="section__title reveal">Parcours</h2>
+                <hr class="divider reveal">
+
+                <div class="timeline">
+                    <article class="timeline__item reveal">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__date">2022 — 2024</span>
+                            <h3>Lycée de la Mer — Gujan-Mestras</h3>
+                            <img src="asset/Lycee-de-la-Mer.jpg" alt="Lycée de la Mer">
+                            <div class="timeline__details">
+                                <div class="timeline__badge">1ère STI2D</div>
+                                <div class="timeline__badge">Terminale STI2D</div>
+                            </div>
+                            <p>Baccalauréat STI2D — Sciences et Technologies de l'Industrie et du Développement Durable.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item reveal">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__date">2024 — Aujourd'hui</span>
+                            <h3>IUT de La Rochelle</h3>
+                            <h4>Réseaux & Télécommunication — Cybersécurité</h4>
+                            <img src="asset/iut.png" alt="IUT de La Rochelle">
+                            <div class="timeline__details">
+                                <div class="timeline__badge">BUT 1</div>
+                                <div class="timeline__badge timeline__badge--active">BUT 2</div>
+                                <div class="timeline__badge">BUT 3</div>
+                            </div>
+                            <p>Formation en cours — Administration réseau, sécurité des systèmes, développement, virtualisation.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== PROJETS ====== -->
+        <section id="projets" class="section-projets">
+            <div class="section__inner">
+                <h2 class="section__title reveal">Projets</h2>
+                <hr class="divider reveal">
+
+                <div class="projects__grid">
+                    <article class="project-card reveal">
+                        <div class="project-card__image">
+                            <img src="asset/biglaf.jpeg" alt="Projet réseau">
+                        </div>
+                        <div class="project-card__body">
+                            <span class="project-card__tag">Réseau</span>
+                            <h3>Configuration VLAN & Routage</h3>
+                            <p>Mise en place d'une architecture réseau segmentée avec VLANs, routage inter-VLAN et ACLs sur Cisco Packet Tracer.</p>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-card__image">
+                            <img src="asset/biglaf.jpeg" alt="Projet web">
+                        </div>
+                        <div class="project-card__body">
+                            <span class="project-card__tag">Web</span>
+                            <h3>Portfolio Personnel</h3>
+                            <p>Conception et développement de ce portfolio avec HTML, CSS et JavaScript — effets de lumière dynamiques et carrousel custom.</p>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal">
+                        <div class="project-card__image">
+                            <img src="asset/biglaf.jpeg" alt="Projet cybersécurité">
+                        </div>
+                        <div class="project-card__body">
+                            <span class="project-card__tag">Cybersécurité</span>
+                            <h3>Audit de Sécurité</h3>
+                            <p>Analyse de vulnérabilités sur une infrastructure de test — scan Nmap, exploitation Metasploit, rédaction de rapport.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== CONTACT ====== -->
+        <section id="contact" class="section-contact">
+            <div class="section__inner">
+                <h2 class="section__title reveal">Contact</h2>
+                <hr class="divider reveal">
+                <div class="contact__grid">
+                    <div class="contact__info reveal">
+                        <p>Vous avez un projet, une question ou une opportunité ? N'hésitez pas à me contacter, je reviendrai vers vous rapidement.</p>
+                        <ul class="contact__list">
+                            <li>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <a href="mailto:labbe.luca@gmail.com">labbe.luca@gmail.com</a>
+                            </li>
+                            <li>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <span>La Rochelle, France</span>
+                            </li>
+                            <li>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <a href="asset/CV_labbe.lucaFR-3.pdf" download>CV (PDF)</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <form class="contact__form reveal" action="#" method="POST">
+                        <div class="form__group">
+                            <label for="name">Nom</label>
+                            <input type="text" id="name" name="name" required autocomplete="name" placeholder="Votre nom">
+                        </div>
+                        <div class="form__group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" placeholder="votre@email.com">
+                        </div>
+                        <div class="form__group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Votre message..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full">Envoyer</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ====== MODALS SAE (hors main pour z-index correct) ====== -->
+    <div class="sae-modal-overlay" id="saeModalOverlay">
+        <div class="sae-modal">
+            <button class="sae-modal__close" aria-label="Fermer">&times;</button>
+            <div class="sae-modal__content" id="saeModalContent"></div>
+        </div>
+    </div>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__brand">
+                <img src="asset/pngegg.png" alt="Logo" class="footer__logo">
+                <p>Labbe Luca — Portfolio 2026</p>
+            </div>
+            <nav class="footer__nav" aria-label="Liens du pied de page">
+                <a href="#about">À propos</a>
+                <a href="#competences">Compétences</a>
+                <a href="#niveaux">Niveaux</a>
+                <a href="#experience">Expérience</a>
+                <a href="#parcours">Parcours</a>
+                <a href="#projets">Projets</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="footer__social" aria-label="Profils professionnels">
+                <a href="mailto:labbe.luca@gmail.com">Email</a>
+                <a href="asset/CV_labbe.lucaFR-3.pdf" download>CV PDF</a>
+                <a href="https://www.linkedin.com/in/luca-labbe8" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/safokey" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            <p class="footer__copy">&copy; 2025 Labbe Luca — Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

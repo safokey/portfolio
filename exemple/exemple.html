@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre Nom - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 300;
+            letter-spacing: 1px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #666;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #333;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh;
+            padding-top: 0;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(48px, 8vw, 120px);
+            font-weight: 100;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #666;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 1s;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 100;
+            letter-spacing: -1px;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .section-title.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            margin-bottom: 80px;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #444;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .about-text.animate {
+            animation: fadeInUp 0.8s ease forwards 0.3s;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 500px;
+            background: #f5f5f5;
+            border-radius: 2px;
+            opacity: 0;
+            transform: translateY(30px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .about-image.animate {
+            animation: fadeInUp 0.8s ease forwards 0.6s;
+        }
+
+        .experience-item, .project-item {
+            margin-bottom: 80px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .experience-item.animate, .project-item.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .experience-header, .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .experience-title, .project-title {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        .experience-period, .project-tech {
+            color: #666;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .experience-description, .project-description {
+            color: #555;
+            line-height: 1.7;
+            max-width: 70%;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: #fafafa;
+            padding: 40px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .project-card.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .project-card:hover {
+            background: #f5f5f5;
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .form-group.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 0;
+            border: none;
+            border-bottom: 1px solid #ddd;
+            background: transparent;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-bottom-color: #333;
+        }
+
+        .submit-btn {
+            background: #333;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .submit-btn.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .submit-btn:hover {
+            background: #555;
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #999;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 2s ease forwards 2s;
+            opacity: 0;
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 40px;
+            background: #ccc;
+            margin: 10px auto 0;
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scrollLine {
+            0%, 100% { height: 40px; }
+            50% { height: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .navigation {
+                padding: 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .section {
+                padding: 80px 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .experience-header, .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .experience-description, .project-description {
+                max-width: 100%;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-dot"></div>
+
+    <nav class="navigation">
+        <div class="nav-container">
+            <div class="logo">VOTRE NOM</div>
+            <ul class="nav-links">
+                <li><a href="#about">À Propos</a></li>
+                <li><a href="#experience">Expérience</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>PORTFOLIO</h1>
+            <p>Designer • Développeur • Créatif</p>
+        </div>
+        <div class="scroll-indicator">Scroll</div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">À Propos</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Passionné par le design et la technologie, je crée des expériences numériques qui allient esthétique et fonctionnalité. Mon approche se caractérise par une attention particulière aux détails et une recherche constante d'innovation.</p>
+                
+                <p>Avec plusieurs années d'expérience dans le domaine, j'ai eu l'opportunité de travailler sur des projets variés, allant de la conception d'interfaces utilisateur à la réalisation d'applications web complètes.</p>
+
+                <p>Ma philosophie : créer des solutions élégantes qui répondent aux besoins réels des utilisateurs tout en respectant les contraintes techniques et budgétaires.</p>
+            </div>
+            <div class="about-image">
+                [Votre Photo Professionnelle]
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <h2 class="section-title">Expérience</h2>
+        
+        <div class="experience-item">
+            <div class="experience-header">
+                <h3 class="experience-title">Lead Designer - Entreprise XYZ</h3>
+                <span class="experience-period">2022 - Présent</span>
+            </div>
+            <p class="experience-description">Direction créative d'une équipe de 5 designers, conception d'interfaces utilisateur pour des applications web et mobile. Collaboration étroite avec les équipes de développement et de product management pour assurer la cohérence de l'expérience utilisateur.</p>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <h3 class="experience-title">UX/UI Designer - Startup ABC</h3>
+                <span class="experience-period">2020 - 2022</span>
+            </div>
+            <p class="experience-description">Conception et prototypage d'interfaces pour une plateforme SaaS, recherche utilisateur, tests d'utilisabilité. Contribution significative à l'amélioration du taux de conversion (+40%) grâce à une refonte complète de l'expérience utilisateur.</p>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <h3 class="experience-title">Designer Junior - Agence Créative</h3>
+                <span class="experience-period">2018 - 2020</span>
+            </div>
+            <p class="experience-description">Création d'identités visuelles, conception de sites web responsive, travail sur des campagnes publicitaires pour diverses marques. Formation aux méthodologies de design thinking et d'approche centrée utilisateur.</p>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2 class="section-title">Projets</h2>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3 class="project-title">Application E-commerce</h3>
+                <p class="project-tech">React • Node.js • MongoDB</p>
+                <p class="project-description">Développement complet d'une plateforme e-commerce avec système de paiement intégré, gestion des stocks et tableau de bord administrateur.</p>
+            </div>
+
+            <div class="project-card">
+                <h3 class="project-title">Site Web Corporate</h3>
+                <p class="project-tech">HTML5 • CSS3 • JavaScript</p>
+                <p class="project-description">Création d'un site web vitrine pour une entreprise de services, optimisé pour les performances et le référencement naturel.</p>
+            </div>
+
+            <div class="project-card">
+                <h3 class="project-title">App Mobile de Fitness</h3>
+                <p class="project-tech">React Native • Firebase</p>
+                <p class="project-description">Application mobile cross-platform pour le suivi d'entraînements sportifs avec fonctionnalités sociales et gamification.</p>
+            </div>
+
+            <div class="project-card">
+                <h3 class="project-title">Dashboard Analytics</h3>
+                <p class="project-tech">Vue.js • D3.js • Python</p>
+                <p class="project-description">Interface de visualisation de données en temps réel avec graphiques interactifs et système d'alertes personnalisables.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Contact</h2>
+        
+        <form class="contact-form">
+            <div class="form-group">
+                <label for="name">Nom</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Sujet</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Envoyer</button>
+        </form>
+    </section>
+
+    <script>
+        // Cursor personnalisé
+        const cursor = document.querySelector('.cursor-dot');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Navigation smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Animations au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observer les éléments à animer
+        document.querySelectorAll('.section-title, .about-text, .about-image, .experience-item, .project-card, .form-group, .submit-btn').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navigation background au scroll
+        const navigation = document.querySelector('.navigation');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navigation.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navigation.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Cache le scroll indicator après le premier scroll
+        let hasScrolled = false;
+        window.addEventListener('scroll', () => {
+            if (!hasScrolled && window.scrollY > 100) {
+                hasScrolled = true;
+                document.querySelector('.scroll-indicator').style.opacity = '0';
+            }
+        });
+
+        // Form handling
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Ici vous pouvez ajouter la logique d'envoi du formulaire
+            alert('Message envoyé ! (Fonctionnalité à implémenter)');
+        });
+    </script>
+</body>
+</html>

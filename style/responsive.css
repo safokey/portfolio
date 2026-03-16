@@ -1,0 +1,294 @@
+/* ====================================================
+   PORTFOLIO LABBE LUCA — RESPONSIVE
+   ==================================================== */
+
+/* ====== DESKTOP LARGE (< 1440px) ====== */
+@media (max-width: 1440px) {
+  .sticky-title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+  }
+
+  .content-block {
+    padding: 3rem 2.5rem;
+  }
+}
+
+/* ====== TABLETTE (< 1024px) ====== */
+@media (max-width: 1024px) {
+  /* Sticky section -> empilée */
+  .main-section {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .sticky-column {
+    position: relative;
+    padding: 4rem 2rem;
+  }
+
+  .sticky-wrapper {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding: 2rem;
+  }
+
+  .sticky-title {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  .content-block {
+    min-height: auto;
+    padding: 3rem 2rem;
+  }
+
+  .content-block h3 {
+    font-size: 1.8rem;
+  }
+
+  /* About */
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about__photo-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* Contact */
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* SAE & Exp grid tablette */
+  .sae-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .exp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .levels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ====== MOBILE (< 768px) ====== */
+@media (max-width: 768px) {
+  /* Nav: désactive l'effet transparent/flouté sur mobile */
+  nav {
+    background: var(--color-nav-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 1.5rem;
+    min-height: 90vh;
+  }
+
+  .hero__name {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .hero__cta {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__cta .btn {
+    width: min(100%, 280px);
+  }
+
+  .hero__meta {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .hero__meta li {
+    width: min(100%, 420px);
+  }
+
+  .hero__scroll-hint {
+    display: none;
+  }
+
+  /* About info grid */
+  .about__info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sticky section mobile */
+  .sticky-column {
+    padding: 2rem 1rem;
+  }
+
+  .sticky-wrapper {
+    padding: 1rem;
+    min-height: auto;
+  }
+
+  .sticky-title {
+    font-size: clamp(1.5rem, 8vw, 2.5rem);
+  }
+
+  .content-block {
+    min-height: auto;
+    padding: 2rem 1.5rem;
+    border-left-width: 2px;
+    padding-left: 1.5rem;
+  }
+
+  .content-block h3 {
+    font-size: 1.4rem;
+  }
+
+  .content-block p {
+    font-size: 0.95rem;
+  }
+
+  /* SAE & Exp grid mobile */
+  .section-experience {
+    padding-top: 2rem;
+  }
+
+  .sae-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .sae-card__image {
+    height: 140px;
+  }
+
+  .exp-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .exp-card {
+    flex-direction: column;
+    padding: 1.3rem;
+  }
+
+  /* SAE Modal mobile */
+  .sae-modal {
+    width: 95%;
+    padding: 1.5rem;
+    max-height: 90vh;
+    border-radius: 14px;
+  }
+
+  .sae-modal__content h2 {
+    font-size: 1.2rem;
+  }
+
+  /* Projets */
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
+  .footer__nav {
+    gap: 1rem;
+  }
+
+  .footer__social {
+    gap: 0.5rem;
+  }
+
+  /* Curseur invisible en tactile */
+  .cursor-dot {
+    display: none;
+  }
+}
+
+/* ====== PETIT MOBILE (< 480px) ====== */
+@media (max-width: 480px) {
+  .section__inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero__name {
+    font-size: clamp(2rem, 14vw, 3rem);
+  }
+
+  .hero__title {
+    font-size: 1rem;
+  }
+
+  .hero__status {
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+  }
+
+  .sticky-title {
+    font-size: clamp(1.2rem, 6vw, 2rem);
+  }
+
+  .content-block {
+    padding: 1.5rem 1rem;
+    padding-left: 1rem;
+  }
+
+  .content-block h3 {
+    font-size: 1.2rem;
+  }
+
+  .content-block p {
+    font-size: 0.9rem;
+  }
+
+  .timeline {
+    padding-left: 30px;
+  }
+
+  .timeline__marker {
+    left: -30px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .timeline__content {
+    padding: 1.5rem;
+  }
+
+  .footer__nav {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+/* ====== HOVER/INTERACTIONS desktop seulement ====== */
+@media (hover: hover) and (pointer: fine) {
+  .nav__elt a::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent-light, #c94fcf);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+  }
+
+  .nav__elt a {
+    position: relative;
+  }
+
+  .nav__elt a:hover::after {
+    width: 100%;
+  }
+}
